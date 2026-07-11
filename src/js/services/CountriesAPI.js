@@ -18,36 +18,36 @@ export class CountriesAPI extends ApiService {
   this.isReady = true;
 }
 
-  async loadFromJSON() {
-    try {
-       const jsonUrl = new URL('../data/countries.json', import.meta.url);
-        const response = await fetch(jsonUrl);
-      if (!response.ok) throw new Error('Load failed JSON');
-      const data = await response.json();
+  // async loadFromJSON() {
+  //   try {
+  //      const jsonUrl = new URL('../data/countries.json', import.meta.url);
+  //       const response = await fetch(jsonUrl);
+  //     if (!response.ok) throw new Error('Load failed JSON');
+  //     const data = await response.json();
 
-      if (Array.isArray(data)) {
-        data.forEach(country => {
-          if (!country || !country.countryCode) return;
-          this.countriesMap.set(country.countryCode, country);
-        });
-        console.log('Total Stored Countries', this.countriesMap.size);
-        return;
-      }
-    } catch (err) {
-      console.warn(' Load failed JSON, using fallback data:', err);
-    }
-    this.loadFallbackData();
-  }
+  //     if (Array.isArray(data)) {
+  //       data.forEach(country => {
+  //         if (!country || !country.countryCode) return;
+  //         this.countriesMap.set(country.countryCode, country);
+  //       });
+  //       console.log('Total Stored Countries', this.countriesMap.size);
+  //       return;
+  //     }
+  //   } catch (err) {
+  //     console.warn(' Load failed JSON, using fallback data:', err);
+  //   }
+  //   this.loadFallbackData();
+  // }
 
-  loadFallbackData() {
-    const fallback = [
-      { countryCode: 'EG', name: 'Egypt', capital: ['Cairo'], population: 102334403, region: 'Africa' },
-      { countryCode: 'US', name: 'United States', capital: ['Washington, D.C.'], population: 331000000, region: 'Americas' },
-      { countryCode: 'SA', name: 'Saudi Arabia', capital: ['Riyadh'], population: 34813871, region: 'Asia' },
-    ];
-    fallback.forEach(c => this.countriesMap.set(c.countryCode, c));
-    console.log('Using fallback data');
-  }
+  // loadFallbackData() {
+  //   const fallback = [
+  //     { countryCode: 'EG', name: 'Egypt', capital: ['Cairo'], population: 102334403, region: 'Africa' },
+  //     { countryCode: 'US', name: 'United States', capital: ['Washington, D.C.'], population: 331000000, region: 'Americas' },
+  //     { countryCode: 'SA', name: 'Saudi Arabia', capital: ['Riyadh'], population: 34813871, region: 'Asia' },
+  //   ];
+  //   fallback.forEach(c => this.countriesMap.set(c.countryCode, c));
+  //   console.log('Using fallback data');
+  // }
 
 
   getAllCountries() {
