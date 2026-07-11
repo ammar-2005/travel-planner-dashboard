@@ -1,5 +1,6 @@
 
 import { ApiService } from './ApiService.js';
+import { countriesData } from '../data/countriesData.js';
 
 export class CountriesAPI extends ApiService {
   constructor() {
@@ -8,10 +9,14 @@ export class CountriesAPI extends ApiService {
     this.isReady = false;
   }
 
-  async init() {
-    await this.loadFromJSON();
-    this.isReady = true;
-  }
+ async init() {
+  countriesData.forEach(country => {
+    if (!country || !country.countryCode) return;
+    this.countriesMap.set(country.countryCode, country);
+  });
+  console.log('Total Stored Countries', this.countriesMap.size);
+  this.isReady = true;
+}
 
   async loadFromJSON() {
     try {
