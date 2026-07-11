@@ -15,7 +15,8 @@ export class CountriesAPI extends ApiService {
 
   async loadFromJSON() {
     try {
-      const response = await fetch('/src/data/countries.json');
+       const jsonUrl = new URL('../data/countries.json', import.meta.url);
+        const response = await fetch(jsonUrl);
       if (!response.ok) throw new Error('Load failed JSON');
       const data = await response.json();
 
